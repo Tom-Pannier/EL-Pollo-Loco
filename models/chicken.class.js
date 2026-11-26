@@ -23,7 +23,7 @@ class Chicken extends MovableObject {
         bottom: 0
     }
 
-    chicken_sound = new Audio('audio/chicken.mp3');
+    chicken_sound = new Audio(resolveGameAsset('audio/chicken.mp3'));
     
 
     constructor() {

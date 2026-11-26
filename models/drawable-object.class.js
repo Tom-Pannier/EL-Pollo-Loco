@@ -1,3 +1,9 @@
+
+function resolveGameAsset(path) {
+    const baseUrl = window.gameAssetBase || document.baseURI;
+    return new URL(path, baseUrl).href;
+}
+
 /* The DrawableObject class is a JavaScript class that provides methods for loading, drawing, and
 caching images on a canvas context. */
 class DrawableObject {
@@ -16,8 +22,18 @@ class DrawableObject {
      * that needs to be loaded.
      */
     loadImg(path) {
+        // this.img = new Image();
+        // this.img.src = path;
         this.img = new Image();
-        this.img.src = path;
+        this.img.src = resolveGameAsset(path);
+    }
+
+    loadImages(arr) {
+        arr.forEach((path) => {
+            let img = new Image();
+            img.src = resolveGameAsset(path);          
+            this.imageCache[path] = img;
+        });
     }
 
     /**
@@ -29,7 +45,7 @@ class DrawableObject {
     draw(ctx) {
         try {
             ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
-        } catch(e) {
+        } catch (e) {
             console.warn('Error loading Image', e);
             console.log('Could not load Image', this.img.src);
         }
@@ -59,11 +75,11 @@ class DrawableObject {
      * The function loads images from an array and caches them using their file paths as keys.
      * @param arr - an array of image file paths that need to be loaded into the image cache.
      */
-    loadImages(arr) {
-        arr.forEach((path) => {
-            let img = new Image();
-            img.src = path;
-            this.imageCache[path] = img;
-        });
-    }
+    // loadImages(arr) {
+    //     arr.forEach((path) => {
+    //         let img = new Image();
+    //         img.src = path;
+    //         this.imageCache[path] = img;
+    //     });
+    // }
 }

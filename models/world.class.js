@@ -3,7 +3,7 @@ collisions, and rendering. */
 class World {
     character = new Character();
     bigboss = new Endboss();
-    backgroundSound = new Audio('audio/background.mp3');
+    backgroundSound = new Audio(resolveGameAsset('audio/background.mp3'));
     level = level1;
     canvas;
     ctx;

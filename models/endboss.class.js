@@ -13,9 +13,9 @@ class Endboss extends MovableObject {
         bottom: 0
     }
 
-    end_bigboss_sound = new Audio('audio/holy.mp3');
-    chicken_sound = new Audio('audio/chicken.mp3');
-    scream_sound = new Audio('audio/bigboss.mp3');
+    end_bigboss_sound = new Audio(resolveGameAsset('audio/holy.mp3'));
+    chicken_sound = new Audio(resolveGameAsset('audio/chicken.mp3'));
+    scream_sound = new Audio(resolveGameAsset('audio/bigboss.mp3'));
 
     Images_Alert = [
         'img_pollo_locco/4_enemie_boss_chicken/2_alert/G5.png',

@@ -13,20 +13,25 @@ let audioActive = true;
  * canvas, initializing the game world, and setting a flag for game loaded.
  */
 function init() {
-    document.getElementById('StartScreen').classList.add('d-none');
+    getGameElement('StartScreen').classList.add('d-none');
     addTouchButtons();
-    canvas = document.getElementById('canvas');
+    canvas = getGameElement('canvas');
     canvas.classList.remove('d-none');
     world = new World(canvas, keyboard);
     gameLoaded = true;
     touchBtns();
 }
 
+function getGameElement(id) {
+    const root = window.gameRoot || document;
+    return root.getElementById(id);
+}
+
 /**
  * The function adds touch buttons to the webpage.
  */
 function addTouchButtons() {
-    document.getElementById('btn-section').classList.remove('d-none');
+    getGameElement('btn-section').classList.remove('d-none');
 }
 
 /* This code adds an event listener to the window object that listens for keydown events. When a
@@ -105,13 +110,13 @@ function touchBtns() {
  * "right" key in a keyboard object.
  */
 function touchBtnRight() {
-    document.getElementById('btn-right').addEventListener('touchstart', (e) => {
+    getGameElement('btn-right').addEventListener('touchstart', (e) => {
         e.preventDefault();
         keyboard.right = true;
         timepassed = new Date().getSeconds();
     });
 
-    document.getElementById('btn-right').addEventListener('touchend', (e) => {
+    getGameElement('btn-right').addEventListener('touchend', (e) => {
         e.preventDefault();
         keyboard.right = false;
     });
@@ -122,13 +127,13 @@ function touchBtnRight() {
  * "left" key in a keyboard object.
  */
 function touchBtnLeft() {
-    document.getElementById('btn-left').addEventListener('touchstart', (e) => {
+    getGameElement('btn-left').addEventListener('touchstart', (e) => {
         e.preventDefault();
         keyboard.left = true;
         timepassed = new Date().getSeconds();
     });
 
-    document.getElementById('btn-left').addEventListener('touchend', (e) => {
+    getGameElement('btn-left').addEventListener('touchend', (e) => {
         e.preventDefault();
         keyboard.left = false;
     });
@@ -139,13 +144,13 @@ function touchBtnLeft() {
  * "up" key in a keyboard object.
  */
 function touchBtnUp() {
-    document.getElementById('btn-up').addEventListener('touchstart', (e) => {
+    getGameElement('btn-up').addEventListener('touchstart', (e) => {
         e.preventDefault();
         keyboard.up = true;
         timepassed = new Date().getSeconds();
     });
 
-    document.getElementById('btn-up').addEventListener('touchend', (e) => {
+    getGameElement('btn-up').addEventListener('touchend', (e) => {
         e.preventDefault();
         keyboard.up = false;
     });
@@ -156,13 +161,13 @@ function touchBtnUp() {
  * "d" key in a keyboard object.
  */
 function touchBtnthrow() {
-    document.getElementById('btn-throw').addEventListener('touchstart', (e) => {
+    getGameElement('btn-throw').addEventListener('touchstart', (e) => {
         e.preventDefault();
         keyboard.d = true;
         timepassed = new Date().getSeconds();
     });
 
-    document.getElementById('btn-throw').addEventListener('touchend', (e) => {
+    getGameElement('btn-throw').addEventListener('touchend', (e) => {
         e.preventDefault();
         keyboard.d = false;
         keypress = false;
@@ -174,7 +179,7 @@ function touchBtnthrow() {
  * touched.
  */
 function touchSoundIcon() {
-    document.getElementById('btn-sound').addEventListener('touchstart', (e) => {
+    getGameElement('btn-sound').addEventListener('touchstart', (e) => {
         setAudioMode();
         e.preventDefault();
     });
@@ -198,14 +203,14 @@ function clearAllIntervals() {
  * The function sets the audio icon and sound touch based on whether audio is active or not.
  */
 function setAudioIcon() {
-    let audioIcon = document.getElementById('audio-icon');
-    let soundTouch = document.getElementById('btn-sound');
+    let audioIcon = getGameElement('audio-icon');
+    let soundTouch = getGameElement('btn-sound');
     if(audioActive == true) {
-        audioIcon.src = 'img_pollo_locco/buttons/volume brown.ico';
-        soundTouch.src = 'img_pollo_locco/buttons/volume.ico';
+        audioIcon.src = resolveGameAsset('img_pollo_locco/buttons/volume brown.ico');
+        soundTouch.src = resolveGameAsset('img_pollo_locco/buttons/volume.ico');
     }else {
-        audioIcon.src = 'img_pollo_locco/buttons/mute-brown.ico';
-        soundTouch.src = 'img_pollo_locco/buttons/mute.ico';
+        audioIcon.src = resolveGameAsset('img_pollo_locco/buttons/mute-brown.ico');
+        soundTouch.src = resolveGameAsset('img_pollo_locco/buttons/mute.ico');
     }
 }
 
@@ -226,10 +231,10 @@ function setAudioMode() {
  * after a delay.
  */
 function gameOver() {
-    let end = document.getElementById('end-screen');
-    let img = document.getElementById('end-screen-img');
+    let end = getGameElement('end-screen');
+    let img = getGameElement('end-screen-img');
     if (world.character.isDead()) {
-        img.src = 'img_pollo_locco/9_intro_outro_screens/game_over/oh no you lost!.png';
+        img.src = resolveGameAsset('img_pollo_locco/9_intro_outro_screens/game_over/oh no you lost!.png');
     }
     setTimeout(() => {
         end.classList.remove('d-none');

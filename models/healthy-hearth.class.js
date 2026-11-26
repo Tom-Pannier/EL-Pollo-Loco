@@ -2,7 +2,7 @@
 sound. */
 class HealthyHeart extends MovableObject {
 
-heal_sound = new Audio('audio/heal.mp3');
+heal_sound = new Audio(resolveGameAsset('audio/heal.mp3'));
 
     constructor(x) {
         super().loadImg('img_pollo_locco/7_statusbars/3_icons/icon_health.png');

@@ -1,5 +1,6 @@
 // import { World } from '../models/world.class.js';
-const GAME_BASE_URL = new URL('../', import.meta.url);
+// const GAME_BASE_URL = new URL('../', import.meta.url);
+const GAME_BASE_URL = window.location.hostname === 'localhost' ? new URL('http://localhost:5500/') : new URL('/el-pollo-loco/', window.location.origin);
 window.gameAssetBase = GAME_BASE_URL.href;
 
 export class JumpRunElement extends HTMLElement {
